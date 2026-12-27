@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ROOT } from './config.js';
 import { errorHandler } from './http.js';
+import { mcpRoutes } from './mcp.js';
 import { authRoutes } from './routes/auth.js';
 import { commerceRoutes } from './routes/commerce.js';
 
@@ -14,6 +15,7 @@ export function createApp() {
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
   });
+  app.use('/mcp', mcpRoutes());
   app.use('/api', authRoutes());
   app.use('/api', commerceRoutes());
   app.use('/api', (_req, res) => {
