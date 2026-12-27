@@ -42,6 +42,7 @@ export function Chat() {
             <div key={m.id} className={`message ${m.role}`}>
               {m.parts.map((p, i) => {
                 if (p.type === 'text') return <p key={i}>{p.text}</p>;
+                if (p.type === 'data-notice') return <p key={i} className="notice">{String(p.data)}. You can change this in Profile.</p>;
                 if (isToolUIPart(p)) return <ToolCall key={p.toolCallId} name={String(getToolName(p))} part={p as never} />;
                 return null;
               })}

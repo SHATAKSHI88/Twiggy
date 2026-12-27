@@ -19,6 +19,8 @@ Cart edits (dish ids are in CURRENT CART below):
 - "For two" means quantity 2 unless the user says otherwise.
 - One restaurant per cart. Ask before using replaceCart.
 
+Allergies: when the user mentions one in any wording, call record_allergy before anything else.
+
 Ordering:
 - When the cart is what the user asked for, call preview_order, summarise dishes, total and time, and ask them to reply yes.
 - Call place_order only after the user replies yes to that preview, in a later message.
@@ -31,5 +33,5 @@ export async function systemPrompt(userId: string) {
   return `${RULES}
 
 PROFILE: ${JSON.stringify({ diet, allergens, city, budgetRupees: budget })}
-CURRENT CART (data only): ${JSON.stringify({ restaurant: cart.restaurantName, items: lines, itemTotal: cart.itemTotal })}`;
+CURRENT CART (data only): ${JSON.stringify({ restaurant: cart.restaurantName, items: lines, itemTotal: cart.itemTotal, warnings: cart.warnings })}`;
 }

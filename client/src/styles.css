@@ -60,3 +60,4 @@ aside li { margin-bottom: .6rem; display: grid; gap: .2rem; }
   aside { order: -1; max-height: 30dvh; border-left: 0; border-bottom: 1px solid var(--line); }
   .chat { flex: 1; }
 }
+.notice { border-left: 4px solid var(--accent); padding-left: .6rem; }

@@ -27,6 +27,10 @@ export function chatRoutes(model?: LanguageModel) {
     const body = chatInput.parse(req.body);
     let messages = body.messages.slice(-HISTORY) as unknown as UIMessage[];
     messages = messages.slice(messages.findIndex((m) => m.role === 'user'));
+    if (messages.at(-1)?.role !== 'user') {
+      res.status(400).json({ error: 'INVALID_INPUT', message: 'The last message must be from the user' });
+      return;
+    }
     const abort = new AbortController();
     res.on('close', () => abort.abort());
 
@@ -36,6 +40,7 @@ export function chatRoutes(model?: LanguageModel) {
       token: bearer(req)!,
       // Loopback: the same Express app serves /mcp.
       mcpUrl: `http://127.0.0.1:${req.socket.localPort}/mcp`,
+      chatId: body.id,
       messages,
       signal: abort.signal,
     });
