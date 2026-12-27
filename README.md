@@ -124,3 +124,9 @@ I used Claude (Anthropic) to write this project from my instructions.
 | Wrap-up | Eval harness, ARCHITECTURE.md, this README |
 
 Problems found along the way and fixed: a leftover scaffold in the first delivery; a chat crash on newer browsers (a React effect returned a Promise); the allergy parser threw on "prawns" and "groundnuts".
+
+## Live
+App: https://twiggy-genie-szcn.onrender.com
+MCP: https://twiggy-genie-szcn.onrender.com/mcp
+
+Eval results were recorded before the order memory, live tracking and bonus features were added.
