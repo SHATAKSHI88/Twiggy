@@ -27,7 +27,7 @@ export function App() {
         </nav>
       </header>
       {/* Chat stays mounted so switching tabs keeps the conversation. */}
-      <div hidden={tab !== 'chat'}><Chat /></div>
+      <div className="view" hidden={tab !== 'chat'}><Chat /></div>
       {tab === 'profile' && <ProfilePage />}
     </>
   );

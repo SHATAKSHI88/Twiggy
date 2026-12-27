@@ -2,6 +2,7 @@ import { allergenList } from '../schemas.js';
 
 const HINDI: Record<string, string> = { moongphali: 'peanut', mungfali: 'peanut', doodh: 'dairy', anda: 'egg' };
 const EXTRA: Record<string, string> = {
+  prawns: 'prawn', groundnuts: 'groundnut',
   shrimp: 'shellfish', crab: 'shellfish', lobster: 'shellfish', cashew: 'tree_nut', cashews: 'tree_nut',
   almond: 'tree_nut', almonds: 'tree_nut', walnut: 'tree_nut', walnuts: 'tree_nut', pistachio: 'tree_nut',
 };

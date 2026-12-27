@@ -19,7 +19,10 @@ export function Chat() {
   // Changes whenever a tool finishes, so the cart panel refetches mid-reply.
   const version = messages.flatMap((m) => m.parts).filter((p) => isToolUIPart(p) && p.state.startsWith('output')).length;
 
-  useEffect(() => end.current?.scrollIntoView({ block: 'nearest' }), [messages]);
+  // Braces matter: newer browsers return a Promise here, which React would treat as a cleanup function.
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: 'nearest' });
+  }, [messages]);
 
   function send(value: string) {
     if (!value.trim() || busy) return;
