@@ -1,3 +1,4 @@
+import type { LanguageModel } from 'ai';
 import express from 'express';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -5,11 +6,13 @@ import { ROOT } from './config.js';
 import { errorHandler } from './http.js';
 import { mcpRoutes } from './mcp.js';
 import { authRoutes } from './routes/auth.js';
+import { chatRoutes } from './routes/chat.js';
 import { commerceRoutes } from './routes/commerce.js';
 
-export function createApp() {
+export function createApp({ model }: { model?: LanguageModel } = {}) {
   const app = express();
   app.set('trust proxy', 1); // Render's proxy
+  app.use('/api/chat', chatRoutes(model)); // has its own, larger body limit
   app.use(express.json({ limit: '50kb' }));
 
   app.get('/api/health', (_req, res) => {

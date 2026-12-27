@@ -70,7 +70,8 @@ export function buildMcpServer(userId: string) {
 
 export function mcpRoutes() {
   const router = Router();
-  router.use(rateLimit({ windowMs: 60_000, limit: 600 }), requireAuth);
+  // Per user, not per IP: Genie calls this over loopback for everyone.
+  router.use(requireAuth, rateLimit({ windowMs: 60_000, limit: 300, keyGenerator: (_req, res) => res.locals.userId }));
 
   // Stateless Streamable HTTP: no sessions, so no GET stream or DELETE.
   router.post('/', async (req, res) => {
