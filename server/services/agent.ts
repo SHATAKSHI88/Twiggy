@@ -2,10 +2,11 @@ import { createMCPClient } from '@ai-sdk/mcp';
 import {
   convertToModelMessages, isStepCount, type LanguageModel, streamText, toUIMessageStream, type UIMessage,
 } from 'ai';
-import { SYSTEM_PROMPT } from './prompt.js';
+import { systemPrompt } from './prompt.js';
 
 export interface ChatRun {
   model: LanguageModel;
+  userId: string;
   token: string;
   mcpUrl: string;
   messages: UIMessage[];
@@ -13,7 +14,7 @@ export interface ChatRun {
 }
 
 /** The agent reaches Twiggy only through /mcp, with the user's own token. */
-export async function runAgent({ model, token, mcpUrl, messages, signal }: ChatRun) {
+export async function runAgent({ model, userId, token, mcpUrl, messages, signal }: ChatRun) {
   const mcp = await createMCPClient({
     transport: { type: 'http', url: mcpUrl, headers: { Authorization: `Bearer ${token}` } },
   });
@@ -22,7 +23,7 @@ export async function runAgent({ model, token, mcpUrl, messages, signal }: ChatR
     const tools = await mcp.tools();
     const result = streamText({
       model,
-      instructions: SYSTEM_PROMPT,
+      instructions: await systemPrompt(userId),
       messages: await convertToModelMessages(messages, { tools, ignoreIncompleteToolCalls: true }),
       tools,
       stopWhen: isStepCount(10),

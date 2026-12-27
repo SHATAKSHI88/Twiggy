@@ -32,6 +32,7 @@ export function chatRoutes(model?: LanguageModel) {
 
     const stream = await runAgent({
       model: model ?? modelFromEnv(),
+      userId: res.locals.userId,
       token: bearer(req)!,
       // Loopback: the same Express app serves /mcp.
       mcpUrl: `http://127.0.0.1:${req.socket.localPort}/mcp`,
