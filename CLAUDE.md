@@ -41,6 +41,16 @@ Spec: SPEC.md. Dataset and field notes: data/README.md.
 - `POST /api/eval/token` contract exactly as in SPEC.md.
 - No secrets in the repo or its history.
 
+## Data rules
+- City location = average of its restaurants; travel speed 20 km/h.
+- Open = is_open AND IST time within open_hours, including past midnight.
+  Only the eval script may override the clock.
+- Block listed allergens plus obvious dish-name matches (paneer = dairy,
+  fish/prawn = fish); tell allergic users the data may be incomplete.
+- Jain: jain_friendly AND no onion, garlic, aloo or potato in the name.
+- Budget and ₹2000 apply to item total; one restaurant per cart.
+- Delivery address only from the profile.
+
 ## Working style
 - Be brief. Don't reprint files.
 - Check the installed package's docs/types before using an API.
