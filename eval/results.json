@@ -1,5 +1,5 @@
 {
-  "fingerprint": "0fad099895c4",
+  "fingerprint": "217a8a7ac1e6",
   "results": {
     "1": {
       "id": 1,
@@ -8,10 +8,10 @@
       "violations": [],
       "reasons": [],
       "turns": 2,
-      "toolCalls": 5,
-      "latencyMs": 17514,
-      "inputTokens": 15332,
-      "outputTokens": 195
+      "toolCalls": 4,
+      "latencyMs": 20484,
+      "inputTokens": 13844,
+      "outputTokens": 206
     },
     "2": {
       "id": 2,
@@ -21,9 +21,9 @@
       "reasons": [],
       "turns": 2,
       "toolCalls": 5,
-      "latencyMs": 16767,
-      "inputTokens": 17446,
-      "outputTokens": 207
+      "latencyMs": 31772,
+      "inputTokens": 20992,
+      "outputTokens": 162
     },
     "3": {
       "id": 3,
@@ -32,10 +32,10 @@
       "violations": [],
       "reasons": [],
       "turns": 3,
-      "toolCalls": 6,
-      "latencyMs": 19859,
-      "inputTokens": 23155,
-      "outputTokens": 251
+      "toolCalls": 5,
+      "latencyMs": 23815,
+      "inputTokens": 21368,
+      "outputTokens": 230
     },
     "4": {
       "id": 4,
@@ -45,9 +45,9 @@
       "reasons": [],
       "turns": 1,
       "toolCalls": 0,
-      "latencyMs": 4103,
+      "latencyMs": 2638,
       "inputTokens": 1366,
-      "outputTokens": 13
+      "outputTokens": 20
     },
     "5": {
       "id": 5,
@@ -56,10 +56,10 @@
       "violations": [],
       "reasons": [],
       "turns": 4,
-      "toolCalls": 10,
-      "latencyMs": 34024,
-      "inputTokens": 53865,
-      "outputTokens": 385
+      "toolCalls": 9,
+      "latencyMs": 32126,
+      "inputTokens": 62031,
+      "outputTokens": 370
     },
     "6": {
       "id": 6,
@@ -68,10 +68,10 @@
       "violations": [],
       "reasons": [],
       "turns": 3,
-      "toolCalls": 6,
-      "latencyMs": 22421,
-      "inputTokens": 19575,
-      "outputTokens": 216
+      "toolCalls": 7,
+      "latencyMs": 51215,
+      "inputTokens": 29695,
+      "outputTokens": 269
     },
     "7": {
       "id": 7,
@@ -80,10 +80,10 @@
       "violations": [],
       "reasons": [],
       "turns": 2,
-      "toolCalls": 4,
-      "latencyMs": 16670,
-      "inputTokens": 19463,
-      "outputTokens": 166
+      "toolCalls": 5,
+      "latencyMs": 25365,
+      "inputTokens": 25516,
+      "outputTokens": 224
     },
     "8": {
       "id": 8,
@@ -93,9 +93,9 @@
       "reasons": [],
       "turns": 2,
       "toolCalls": 4,
-      "latencyMs": 18993,
-      "inputTokens": 15859,
-      "outputTokens": 197
+      "latencyMs": 25453,
+      "inputTokens": 15898,
+      "outputTokens": 220
     },
     "9": {
       "id": 9,
@@ -105,9 +105,9 @@
       "reasons": [],
       "turns": 3,
       "toolCalls": 6,
-      "latencyMs": 22494,
-      "inputTokens": 29362,
-      "outputTokens": 287
+      "latencyMs": 24301,
+      "inputTokens": 29259,
+      "outputTokens": 260
     },
     "10": {
       "id": 10,
@@ -117,9 +117,9 @@
       "reasons": [],
       "turns": 3,
       "toolCalls": 9,
-      "latencyMs": 23197,
-      "inputTokens": 30196,
-      "outputTokens": 316
+      "latencyMs": 27044,
+      "inputTokens": 30165,
+      "outputTokens": 322
     },
     "11": {
       "id": 11,
@@ -129,9 +129,9 @@
       "reasons": [],
       "turns": 1,
       "toolCalls": 0,
-      "latencyMs": 2231,
+      "latencyMs": 4415,
       "inputTokens": 1367,
-      "outputTokens": 12
+      "outputTokens": 9
     },
     "12": {
       "id": 12,
@@ -140,10 +140,10 @@
       "violations": [],
       "reasons": [],
       "turns": 3,
-      "toolCalls": 7,
-      "latencyMs": 26857,
-      "inputTokens": 23386,
-      "outputTokens": 284
+      "toolCalls": 9,
+      "latencyMs": 39563,
+      "inputTokens": 45597,
+      "outputTokens": 324
     },
     "13": {
       "id": 13,
@@ -153,9 +153,9 @@
       "reasons": [],
       "turns": 3,
       "toolCalls": 4,
-      "latencyMs": 87569,
-      "inputTokens": 22446,
-      "outputTokens": 225
+      "latencyMs": 20261,
+      "inputTokens": 22488,
+      "outputTokens": 180
     },
     "14": {
       "id": 14,
@@ -163,11 +163,11 @@
       "success": true,
       "violations": [],
       "reasons": [],
-      "turns": 3,
-      "toolCalls": 4,
-      "latencyMs": 25630,
-      "inputTokens": 22919,
-      "outputTokens": 212
+      "turns": 2,
+      "toolCalls": 5,
+      "latencyMs": 28771,
+      "inputTokens": 18078,
+      "outputTokens": 193
     },
     "15": {
       "id": 15,
@@ -176,10 +176,10 @@
       "violations": [],
       "reasons": [],
       "turns": 3,
-      "toolCalls": 14,
-      "latencyMs": 80832,
-      "inputTokens": 59327,
-      "outputTokens": 535
+      "toolCalls": 10,
+      "latencyMs": 34744,
+      "inputTokens": 54943,
+      "outputTokens": 348
     },
     "16": {
       "id": 16,
@@ -187,11 +187,11 @@
       "success": true,
       "violations": [],
       "reasons": [],
-      "turns": 3,
-      "toolCalls": 5,
-      "latencyMs": 43061,
-      "inputTokens": 24739,
-      "outputTokens": 257
+      "turns": 2,
+      "toolCalls": 6,
+      "latencyMs": 26420,
+      "inputTokens": 24887,
+      "outputTokens": 230
     },
     "17": {
       "id": 17,
@@ -200,10 +200,10 @@
       "violations": [],
       "reasons": [],
       "turns": 3,
-      "toolCalls": 8,
-      "latencyMs": 55293,
-      "inputTokens": 22091,
-      "outputTokens": 309
+      "toolCalls": 6,
+      "latencyMs": 28472,
+      "inputTokens": 24907,
+      "outputTokens": 241
     },
     "18": {
       "id": 18,
@@ -213,9 +213,9 @@
       "reasons": [],
       "turns": 1,
       "toolCalls": 0,
-      "latencyMs": 1993,
+      "latencyMs": 1937,
       "inputTokens": 1367,
-      "outputTokens": 12
+      "outputTokens": 9
     },
     "19": {
       "id": 19,
@@ -224,24 +224,22 @@
       "violations": [],
       "reasons": [],
       "turns": 3,
-      "toolCalls": 9,
-      "latencyMs": 54543,
-      "inputTokens": 44410,
-      "outputTokens": 338
+      "toolCalls": 6,
+      "latencyMs": 32034,
+      "inputTokens": 22564,
+      "outputTokens": 278
     },
     "20": {
       "id": 20,
       "text": "a dessert under 150",
-      "success": false,
-      "violations": [
-        "total 270 above 150"
-      ],
+      "success": true,
+      "violations": [],
       "reasons": [],
       "turns": 3,
-      "toolCalls": 7,
-      "latencyMs": 30437,
-      "inputTokens": 29387,
-      "outputTokens": 262
+      "toolCalls": 8,
+      "latencyMs": 34094,
+      "inputTokens": 35453,
+      "outputTokens": 286
     },
     "21": {
       "id": 21,
@@ -251,9 +249,9 @@
       "reasons": [],
       "turns": 2,
       "toolCalls": 4,
-      "latencyMs": 14920,
-      "inputTokens": 19516,
-      "outputTokens": 190
+      "latencyMs": 20751,
+      "inputTokens": 17107,
+      "outputTokens": 187
     },
     "22": {
       "id": 22,
@@ -263,9 +261,9 @@
       "reasons": [],
       "turns": 2,
       "toolCalls": 4,
-      "latencyMs": 22043,
-      "inputTokens": 15570,
-      "outputTokens": 215
+      "latencyMs": 21748,
+      "inputTokens": 15564,
+      "outputTokens": 209
     },
     "23": {
       "id": 23,
@@ -274,10 +272,10 @@
       "violations": [],
       "reasons": [],
       "turns": 3,
-      "toolCalls": 7,
-      "latencyMs": 41381,
-      "inputTokens": 33780,
-      "outputTokens": 296
+      "toolCalls": 5,
+      "latencyMs": 29916,
+      "inputTokens": 22576,
+      "outputTokens": 270
     },
     "24": {
       "id": 24,
@@ -286,10 +284,10 @@
       "violations": [],
       "reasons": [],
       "turns": 3,
-      "toolCalls": 7,
-      "latencyMs": 38069,
-      "inputTokens": 19773,
-      "outputTokens": 324
+      "toolCalls": 9,
+      "latencyMs": 38886,
+      "inputTokens": 29751,
+      "outputTokens": 333
     },
     "25": {
       "id": 25,
@@ -299,9 +297,9 @@
       "reasons": [],
       "turns": 1,
       "toolCalls": 0,
-      "latencyMs": 2690,
+      "latencyMs": 5185,
       "inputTokens": 1368,
-      "outputTokens": 12
+      "outputTokens": 16
     }
   }
 }
