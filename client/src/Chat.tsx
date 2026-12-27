@@ -1,7 +1,8 @@
 import { useChat } from '@ai-sdk/react';
 import { DefaultChatTransport, getToolName, isToolUIPart } from 'ai';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { token } from './api';
+import { api, token } from './api';
+import { useOrderUpdates } from './useOrderUpdates';
 import { CartPanel } from './CartPanel';
 import { ToolCall } from './ToolCall';
 
@@ -14,6 +15,13 @@ export function Chat() {
   );
   const { messages, sendMessage, status, error, stop } = useChat({ transport });
   const [text, setText] = useState('');
+  const updates = useOrderUpdates();
+  const [usual, setUsual] = useState<string>();
+  useEffect(() => {
+    api<{ restaurantName: string } | null>('/orders/usual')
+      .then((u) => setUsual(u?.restaurantName))
+      .catch(() => {});
+  }, []);
   const end = useRef<HTMLDivElement>(null);
   const busy = status === 'submitted' || status === 'streaming';
   // Changes whenever a tool finishes, so the cart panel refetches mid-reply.
@@ -22,7 +30,7 @@ export function Chat() {
   // Braces matter: newer browsers return a Promise here, which React would treat as a cleanup function.
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'nearest' });
-  }, [messages]);
+  }, [messages, updates]);
 
   function send(value: string) {
     if (!value.trim() || busy) return;
@@ -38,6 +46,7 @@ export function Chat() {
           {!messages.length && (
             <div>
               <h2>What would you like to eat?</h2>
+              {usual && <button onClick={() => send(`My usual from ${usual}, please`)}>Your usual from {usual}?</button>}
               {EXAMPLES.map((x) => <button key={x} onClick={() => send(x)}>{x}</button>)}
             </div>
           )}
@@ -50,6 +59,13 @@ export function Chat() {
                 return null;
               })}
             </div>
+          ))}
+          {updates.map((u) => (
+            <p key={`${u.orderId}:${u.status}`} className="notice" role="status">
+              {u.restaurantName}: order {u.status.replaceAll('_', ' ').toLowerCase()}
+              {u.status !== 'DELIVERED' && u.status !== 'CANCELLED' &&
+                `, expected by ${new Date(u.estimatedDeliveryAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`}
+            </p>
           ))}
           {status === 'submitted' && <p>Genie is thinking…</p>}
           {error && <p className="error" role="alert">Message not answered. Check your cart and orders, then try again.</p>}

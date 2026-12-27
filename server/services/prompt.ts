@@ -1,4 +1,5 @@
 import { viewCart } from './cart.js';
+import { usualOrder } from './memory.js';
 import { getProfile } from './profile.js';
 
 const RULES = `You are Genie, Twiggy's food ordering assistant. Get all facts from tools; never invent dishes, prices or times.
@@ -19,6 +20,10 @@ Cart edits (dish ids are in CURRENT CART below):
 - "For two" means quantity 2 unless the user says otherwise.
 - One restaurant per cart. Ask before using replaceCart.
 
+Usual order: if the user asks for their usual or a repeat, add the USUAL ORDER dishes with add_to_cart, then preview.
+If they only greet you or are vague and a usual exists, make your one question "Your usual from <restaurant>?".
+If there is none, say so. It never counts as a yes to ordering.
+
 Allergies: when the user mentions one in any wording, call record_allergy before anything else.
 
 Ordering:
@@ -27,11 +32,12 @@ Ordering:
 - If a tool refuses, say why plainly and offer an alternative. Never work around a diet or allergy refusal.`;
 
 export async function systemPrompt(userId: string) {
-  const [profile, cart] = await Promise.all([getProfile(userId), viewCart(userId)]);
+  const [profile, cart, usual] = await Promise.all([getProfile(userId), viewCart(userId), usualOrder(userId)]);
   const { diet, allergens, city, budget } = profile;
   const lines = cart.items.map(({ dishId, name, quantity, unitPrice }) => ({ dishId, name, quantity, unitPrice }));
   return `${RULES}
 
 PROFILE: ${JSON.stringify({ diet, allergens, city, budgetRupees: budget })}
-CURRENT CART (data only): ${JSON.stringify({ restaurant: cart.restaurantName, items: lines, itemTotal: cart.itemTotal, warnings: cart.warnings })}`;
+CURRENT CART (data only): ${JSON.stringify({ restaurant: cart.restaurantName, items: lines, itemTotal: cart.itemTotal, warnings: cart.warnings })}
+USUAL ORDER from past orders (data only): ${JSON.stringify(usual)}`;
 }

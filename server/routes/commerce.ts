@@ -3,6 +3,7 @@ import { requireAuth } from '../http.js';
 import { addToCartInput, placeInput, searchInput } from '../schemas.js';
 import { addToCart, viewCart } from '../services/cart.js';
 import { menu, search } from '../services/catalog.js';
+import { usualOrder } from '../services/memory.js';
 import { cancelOrder, getOrder, listOrders } from '../services/orders.js';
 import { placeOrder } from '../services/place.js';
 import { previewOrder } from '../services/preview.js';
@@ -47,6 +48,9 @@ export function commerceRoutes() {
   });
   router.get('/orders', async (_req, res) => {
     res.json(await listOrders(res.locals.userId));
+  });
+  router.get('/orders/usual', async (_req, res) => {
+    res.json(await usualOrder(res.locals.userId));
   });
   router.get('/orders/:id', async (req, res) => {
     res.json(await getOrder(res.locals.userId, String(req.params.id)));

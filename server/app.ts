@@ -8,6 +8,7 @@ import { mcpRoutes } from './mcp.js';
 import { authRoutes } from './routes/auth.js';
 import { chatRoutes } from './routes/chat.js';
 import { commerceRoutes } from './routes/commerce.js';
+import { orderEventRoutes } from './routes/order-events.js';
 
 export function createApp({ model }: { model?: LanguageModel } = {}) {
   const app = express();
@@ -20,6 +21,7 @@ export function createApp({ model }: { model?: LanguageModel } = {}) {
   });
   app.use('/mcp', mcpRoutes());
   app.use('/api', authRoutes());
+  app.use('/api', orderEventRoutes()); // before /orders/:id
   app.use('/api', commerceRoutes());
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'NOT_FOUND', message: 'No such endpoint' });

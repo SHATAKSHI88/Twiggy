@@ -52,7 +52,7 @@ Check that `place_order` with a made-up or reused id fails. R001 is open 10:00�
 ## REST
 All under `/api`; bearer token except signup, login and eval token.
 `POST auth/signup|login|logout` · `POST eval/token` · `GET|PUT profile` · `GET restaurants` · `GET restaurants/:id/menu` ·
-`GET cart` · `POST cart/items` · `POST orders/preview` · `POST orders` · `GET orders[/:id]` · `POST orders/:id/cancel`
+`GET cart` · `POST cart/items` · `POST orders/preview` · `POST orders` · `GET orders[/:id]` · `GET orders/usual` · `GET orders/events` · `POST orders/:id/cancel`
 
 ## Behaviour worth knowing
 - Order status is computed from timestamps: accepted after 1 min, preparing after 2, delivered at the ETA. Cancel only before preparing.
@@ -104,8 +104,8 @@ Per-failure detail: [eval/RESULTS.md](eval/RESULTS.md).
 | M5 guardrails | Done, with tests |
 | M6 evals | Script done. See Results |
 | G1 streaming and tool trace | Done |
-| G2 preference memory | Not done |
-| G3 live tracking push | Not done; the cart panel polls every 5 s |
+| G2 preference memory | Done: "your usual" from past orders, filtered by the current diet and allergies |
+| G3 live tracking push | Done: status changes appear in the chat over SSE (`GET /api/orders/events`) |
 | Bonus | Not done |
 
 See [ARCHITECTURE.md](ARCHITECTURE.md).

@@ -67,8 +67,8 @@ It acts when the request names a dish, cuisine, taste, price, time or meal, and 
 | Choice | Gain | Cost |
 | --- | --- | --- |
 | Agent calls `/mcp` over loopback | Genie and external clients use the same tools | An extra HTTP hop and MCP handshake per message |
-| Stateless MCP | Simple, survives restarts | No server-pushed updates |
-| Status computed from timestamps | No background worker; correct after a sleeping instance wakes | Nothing to push when a status changes |
+| Stateless MCP | Simple, survives restarts | No server push over MCP; the web app uses SSE |
+| Status computed from timestamps | No background worker; correct after a sleeping instance wakes | The SSE stream checks every 3 s |
 | Strict yes-words | Hard to order by accident | "Sounds great, do that" has to be repeated |
 | Chat allergies saved to profile | Enforced everywhere, including MCP | "No egg today" also sticks until removed |
 | Budget is advisory | A request can exceed the usual budget | Only the ₹2000 limit forces a second yes |
