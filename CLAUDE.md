@@ -17,7 +17,7 @@ Spec: SPEC.md. Dataset and field notes: data/README.md.
 - `server/scripts/seed.ts`: idempotent catalog seed.
 
 ## Commands
-`npm run dev` · `npm run build` · `npm start` · `npm run seed` · `npm run typecheck`
+`npm run dev` · `npm run build` · `npm start` · `npm run seed` · `npm run typecheck` · `npm test`
 
 ## Hard rules (M3, enforced in services)
 - MCP tools: search_restaurants, get_menu, add_to_cart, view_cart, preview_order,
