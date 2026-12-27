@@ -6,7 +6,9 @@ import {
 import { z } from 'zod';
 import { USER_ALLERGENS } from '../models/enums.js';
 import { allergyMentions } from './allergy-mentions.js';
-import { addAllergens, beginTurn, clearPending, placeGate, recordPreview } from './genie-gates.js';
+import {
+  addAllergens, beginTurn, budgetRefusal, clearPending, overStatedLimit, placeGate, recordPreview,
+} from './genie-gates.js';
 import { systemPrompt } from './prompt.js';
 
 export interface ChatRun {
@@ -41,11 +43,17 @@ function gate(mcpTools: ToolSet, userId: string, turn: number): ToolSet {
   };
   return {
     ...mcpTools,
-    add_to_cart: wrap('add_to_cart', async (_args, call) => {
+    add_to_cart: wrap('add_to_cart', async (args, call) => {
+      const refusal = await budgetRefusal(userId, args);
+      if (refusal) return { isError: true, content: [{ type: 'text', text: refusal }] };
       await clearPending(userId);
       return call();
     }) as never,
     preview_order: wrap('preview_order', async (_args, call) => {
+      const max = await overStatedLimit(userId);
+      if (max !== null) {
+        return { isError: true, content: [{ type: 'text', text: `The cart is above the user's limit of Rs ${max}. Change it first.` }] };
+      }
       const result = await call();
       if (!result.isError) await recordPreview(userId, turn, result.structuredContent);
       return result;
@@ -81,6 +89,7 @@ export async function runAgent({ model, userId, token, mcpUrl, chatId, messages,
 
   const notes = [
     state.confirmed && !state.repeat && 'The user just confirmed the previewed order. Call place_order now; do not preview again.',
+    state.maxTotal !== null && `The user's spending limit for this chat is Rs ${state.maxTotal}. The cart total must not exceed it.`,
     added.length && `Allergy just saved to the profile: ${added.join(', ')}. Tell the user, and check the cart against it.`,
     mentioned.unrecognised && 'The user mentioned an allergy that cannot be checked automatically. Say so clearly and do not claim any dish is safe for it.',
   ].filter(Boolean);

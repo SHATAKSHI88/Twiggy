@@ -1,6 +1,9 @@
 import { ChatState } from '../models/index.js';
+import { budgetMention } from './budget-mentions.js';
+import { viewCart } from './cart.js';
 import { isAffirmative } from './confirm-words.js';
 import { getProfile, updateProfile } from './profile.js';
+import { Dish } from '../models/index.js';
 import type { ProfileUpdate } from '../schemas.js';
 
 /** Counts the user's message as a turn and updates what it confirms. */
@@ -13,7 +16,11 @@ export async function beginTurn(userId: string, chatId: string, messageId: strin
   // A resent request must not count as another "yes".
   const repeat = state.chatId === chatId && state.lastMessageId === messageId;
   if (!repeat) {
-    if (state.chatId !== chatId) state.pending = null;
+    if (state.chatId !== chatId) {
+      state.pending = null;
+      state.maxTotal = null;
+    }
+    state.maxTotal = budgetMention(text) ?? state.maxTotal;
     state.chatId = chatId;
     state.lastMessageId = messageId;
     state.turn += 1;
@@ -30,6 +37,7 @@ export async function beginTurn(userId: string, chatId: string, messageId: strin
   return {
     turn: state.turn,
     repeat,
+    maxTotal: state.maxTotal,
     askAgainTotal: p && p.highValue && p.yes === 1 ? p.total : null,
     confirmed: !!p && p.yes >= (p.highValue ? 2 : 1),
   };
@@ -49,6 +57,32 @@ export async function recordPreview(
       },
     },
   );
+}
+
+/** Why this cart change would break the limit stated in chat, or null if it is fine. */
+export async function budgetRefusal(
+  userId: string,
+  change: { dishId: string; quantity?: number; mode?: 'add' | 'set'; replaceCart?: boolean },
+) {
+  const max = (await ChatState.findOne({ userId }))?.maxTotal;
+  if (max == null) return null;
+  const dish = await Dish.findById(change.dishId);
+  if (!dish) return null; // add_to_cart reports unknown dishes itself
+  const cart = await viewCart(userId);
+  const old = change.replaceCart ? 0 : (cart.items.find((i) => i.dishId === change.dishId)?.quantity ?? 0);
+  const quantity = change.quantity ?? 1;
+  const next = change.mode === 'set' ? quantity : old + quantity;
+  const before = change.replaceCart ? 0 : cart.itemTotal;
+  const total = before + dish.price * (next - old);
+  // Reducing an over-limit cart is always allowed.
+  if (total <= max || total <= cart.itemTotal && next < old) return null;
+  return `Not added: the total would be Rs ${total}, above the user's limit of Rs ${max}. Pick something cheaper or fewer, or ask the user for a new limit.`;
+}
+
+/** The stated limit, if the cart is now above it. */
+export async function overStatedLimit(userId: string) {
+  const max = (await ChatState.findOne({ userId }))?.maxTotal;
+  return max != null && (await viewCart(userId)).itemTotal > max ? max : null;
 }
 
 export const clearPending = (userId: string) => ChatState.updateOne({ userId }, { pending: null });

@@ -18,6 +18,7 @@ const chatStateSchema = new Schema({
   chatId: { type: String, default: '' },
   lastMessageId: { type: String, default: '' },
   turn: { type: Number, default: 0 },
+  maxTotal: { type: Number, default: null }, // spending limit stated in this chat
   pending: { type: pendingSchema, default: null },
 });
 
