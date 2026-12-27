@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { ROOT } from './config.js';
 import { errorHandler } from './http.js';
 import { authRoutes } from './routes/auth.js';
+import { commerceRoutes } from './routes/commerce.js';
 
 export function createApp() {
   const app = express();
@@ -14,6 +15,7 @@ export function createApp() {
     res.json({ ok: true });
   });
   app.use('/api', authRoutes());
+  app.use('/api', commerceRoutes());
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'NOT_FOUND', message: 'No such endpoint' });
   });

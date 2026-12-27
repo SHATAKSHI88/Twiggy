@@ -10,6 +10,8 @@ const confirmationSchema = new Schema(
     items: { type: [lineSchema], required: true },
     total: { type: Number, required: true, min: 0 },
     address: { type: addressSchema, required: true },
+    prepMinutes: { type: Number, required: true },
+    travelMinutes: { type: Number, required: true },
     usedAt: { type: Date, default: null },
     expiresAt: { type: Date, required: true },
   },
