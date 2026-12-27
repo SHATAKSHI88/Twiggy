@@ -9,3 +9,6 @@ export const DIETS = ['veg', 'jain', 'eggetarian', 'nonveg'] as const;
 export const ORDER_STATUSES = [
   'PLACED', 'ACCEPTED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED',
 ] as const;
+// Users may also list fish; dishes are matched to it by name.
+export const USER_ALLERGENS = [...ALLERGENS, 'fish'] as const;
+export type City = (typeof CITIES)[number];

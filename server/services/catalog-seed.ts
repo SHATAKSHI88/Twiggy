@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { z } from 'zod';
 import {
-  ALLERGENS, Cart, CITIES, Confirmation, CUISINES, Dish, Order, Restaurant, User, VEG_TYPES,
+  ALLERGENS, Cart, CITIES, Confirmation, CUISINES, Dish, Order, Restaurant, Token, User, VEG_TYPES,
 } from '../models/index.js';
 
 const hours = z
@@ -85,7 +85,7 @@ export async function seedCatalog(dataDir: string) {
     };
   });
 
-  for (const m of [User, Restaurant, Dish, Cart, Confirmation, Order]) await m.createIndexes();
+  for (const m of [User, Token, Restaurant, Dish, Cart, Confirmation, Order]) await m.createIndexes();
 
   // Upsert by dataset id, then drop catalog rows no longer in the dataset. User data is untouched.
   await Restaurant.bulkWrite(

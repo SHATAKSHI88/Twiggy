@@ -1,12 +1,12 @@
 import { model, Schema } from 'mongoose';
-import { ALLERGENS, CITIES, DIETS } from './enums.js';
+import { CITIES, DIETS, USER_ALLERGENS } from './enums.js';
 import { addressSchema } from './shared.js';
 
 const profileSchema = new Schema(
   {
     name: String,
     diet: { type: String, enum: DIETS, required: true },
-    allergens: { type: [{ type: String, enum: ALLERGENS }], default: [] },
+    allergens: { type: [{ type: String, enum: USER_ALLERGENS }], default: [] },
     city: { type: String, enum: CITIES, required: true },
     address: addressSchema,
     budget: { type: Number, min: 0 },

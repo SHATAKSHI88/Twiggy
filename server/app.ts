@@ -1,0 +1,31 @@
+import express from 'express';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { ROOT } from './config.js';
+import { errorHandler } from './http.js';
+import { authRoutes } from './routes/auth.js';
+
+export function createApp() {
+  const app = express();
+  app.set('trust proxy', 1); // Render's proxy
+  app.use(express.json({ limit: '50kb' }));
+
+  app.get('/api/health', (_req, res) => {
+    res.json({ ok: true });
+  });
+  app.use('/api', authRoutes());
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'NOT_FOUND', message: 'No such endpoint' });
+  });
+
+  const clientDist = resolve(ROOT, 'client/dist');
+  if (existsSync(clientDist)) {
+    app.use(express.static(clientDist));
+    // SPA fallback for everything except the API and MCP paths.
+    app.get(/^\/(?!api(\/|$)|mcp(\/|$)).*/, (_req, res) => {
+      res.sendFile(resolve(clientDist, 'index.html'));
+    });
+  }
+  app.use(errorHandler);
+  return app;
+}

@@ -5,3 +5,4 @@ export { Dish } from './dish.js';
 export { Cart } from './cart.js';
 export { Confirmation } from './confirmation.js';
 export { Order } from './order.js';
+export { Token } from './token.js';
