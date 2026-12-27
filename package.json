@@ -14,7 +14,8 @@
     "start": "npm start -w server",
     "seed": "npm run seed -w server",
     "typecheck": "npm run typecheck -w server && npm run typecheck -w client",
-    "test": "npm test -w server"
+    "test": "npm test -w server",
+    "eval": "npm run eval -w server --"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

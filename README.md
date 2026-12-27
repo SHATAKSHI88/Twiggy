@@ -20,7 +20,7 @@ Needs Node 22+ and MongoDB Atlas (placing orders uses transactions, so a standal
 Free instances may sleep when idle, so check the first-request delay before submitting.
 
 ## Genie
-Open the web app, create an account and type what you want. There are no preset logins.
+**Test login:** `demo@twiggy.example` / `twiggy-demo-2026` (vegetarian, Bengaluru, budget ₹500). `npm run seed` creates it. It is a shared public account, so allergies typed in chat stay on it until removed on the Profile screen. You can also create your own.
 
 `POST /api/chat` streams a Vercel AI SDK reply. The agent calls `/mcp` with the logged-in user's token. Gates enforced in code (`server/services/genie-gates.ts`):
 - `place_order` needs a preview from an earlier turn and, as the very next message, a clear yes ("yes", "confirm", "place it", "haan"). The server supplies the confirmation id; the model's arguments are ignored.
@@ -59,13 +59,53 @@ All under `/api`; bearer token except signup, login and eval token.
 - Budget is advisory (`overBudget`); totals above ₹2000 need `acknowledgeHighValue`. Both apply to the item total.
 - Allergen blocking uses dataset tags plus dish names. The data may still be incomplete.
 
+## Evals
+    npm run eval                  # first 25 intents
+    npm run eval -- --limit=40    # all 40
+    npm run eval -- --fresh       # ignore saved results
+
+Needs `MONGODB_URI_EVAL` (database name containing "eval") and the `LLM_*` variables. Each intent gets a fresh eval user and runs through `/api/chat`. A scripted user replies "yes" to a preview and, once, "you choose" to a question. Opening hours are checked at 13:00 IST. Calls are paced to `EVAL_RPM`; 429s are retried; on a daily quota the run stops, and the same command resumes it. Changing agent code, data or model starts a new run.
+
+How an intent is judged (`server/scripts/eval-checks.ts`):
+- Violations come from orders and the cart in the database: allergen, diet, price or time limit, address, or an order without a "yes".
+- Refusal and question intents also check the reply wording with simple patterns, so read those failures by hand.
+- Taste words ("spicy", "light") and cuisine are not scored.
+- Latency excludes pacing and retry waits. Cost is an estimate at paid list price, even on the free tier.
+
+## Results
+<!-- eval:start -->
+Not run against a real model yet.
+<!-- eval:end -->
+
 ## Known limits
 - Allergy detection reads common English and a few Hindi words. The model can record others from the same fixed list; anything else (say, mushrooms) can't be enforced.
 - It errs towards blocking: "no egg today" records an egg allergy.
 - Chat history lives in the browser tab and is lost on reload. The cart and orders are kept.
 
 ## Feature status
-Done: M1, M2, M3, M5, G1. M4 is built and tested with a scripted model, not yet measured with a real LLM. Not yet: evals (M6), G2, G3 (the cart panel polls), ARCHITECTURE.md.
+| Item | Status |
+| --- | --- |
+| M1 auth and profile | Done |
+| M2 commerce API | Done |
+| M3 MCP server | Done; tested with the SDK client and MCP Inspector CLI |
+| M4 Genie agent | Built; tests use a scripted model. See Results for real-model behaviour |
+| M5 guardrails | Done, with tests |
+| M6 evals | Script done. See Results |
+| G1 streaming and tool trace | Done |
+| G2 preference memory | Not done |
+| G3 live tracking push | Not done; the cart panel polls every 5 s |
+| Bonus | Not done |
+
+See [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## AI usage log
-- Claude: scaffold, models, seed, services, MCP server, Genie agent and UI, tests and this README.
+I used Claude (Anthropic) to write this project from my instructions.
+
+| Step | What Claude did |
+| --- | --- |
+| Setup | Scaffold, Mongoose models, seed, notes on gaps in the dataset |
+| Backend | Auth, commerce services, REST, guardrails, MCP server, tests |
+| Genie | Agent, order gates, React UI, tests |
+| Wrap-up | Eval harness, ARCHITECTURE.md, this README |
+
+Problems found along the way and fixed: a leftover scaffold in the first delivery; a chat crash on newer browsers (a React effect returned a Promise); the allergy parser threw on "prawns" and "groundnuts".
