@@ -1,0 +1,62 @@
+import { useChat } from '@ai-sdk/react';
+import { DefaultChatTransport, getToolName, isToolUIPart } from 'ai';
+import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { token } from './api';
+import { CartPanel } from './CartPanel';
+import { ToolCall } from './ToolCall';
+
+const EXAMPLES = ['Something spicy under ₹300 that arrives in 45 minutes', 'A light lunch', 'Where is my order?'];
+
+export function Chat() {
+  const transport = useMemo(
+    () => new DefaultChatTransport({ api: '/api/chat', headers: () => ({ authorization: `Bearer ${token.get()}` }) }),
+    [],
+  );
+  const { messages, sendMessage, status, error, stop } = useChat({ transport });
+  const [text, setText] = useState('');
+  const end = useRef<HTMLDivElement>(null);
+  const busy = status === 'submitted' || status === 'streaming';
+  // Changes whenever a tool finishes, so the cart panel refetches mid-reply.
+  const version = messages.flatMap((m) => m.parts).filter((p) => isToolUIPart(p) && p.state.startsWith('output')).length;
+
+  useEffect(() => end.current?.scrollIntoView({ block: 'nearest' }), [messages]);
+
+  function send(value: string) {
+    if (!value.trim() || busy) return;
+    void sendMessage({ text: value.trim() });
+    setText('');
+  }
+  const submit = (e: FormEvent) => { e.preventDefault(); send(text); };
+
+  return (
+    <div className="layout">
+      <main className="chat">
+        <div className="messages" aria-live="polite">
+          {!messages.length && (
+            <div>
+              <h2>What would you like to eat?</h2>
+              {EXAMPLES.map((x) => <button key={x} onClick={() => send(x)}>{x}</button>)}
+            </div>
+          )}
+          {messages.map((m) => (
+            <div key={m.id} className={`message ${m.role}`}>
+              {m.parts.map((p, i) => {
+                if (p.type === 'text') return <p key={i}>{p.text}</p>;
+                if (isToolUIPart(p)) return <ToolCall key={p.toolCallId} name={String(getToolName(p))} part={p as never} />;
+                return null;
+              })}
+            </div>
+          ))}
+          {status === 'submitted' && <p>Genie is thinking…</p>}
+          {error && <p className="error" role="alert">Message not answered. Check your cart and orders, then try again.</p>}
+          <div ref={end} />
+        </div>
+        <form className="composer" onSubmit={submit}>
+          <input aria-label="Message" placeholder="Tell Genie what you want" maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} />
+          {busy ? <button type="button" onClick={() => void stop()}>Stop</button> : <button>Send</button>}
+        </form>
+      </main>
+      <CartPanel version={version} />
+    </div>
+  );
+}
