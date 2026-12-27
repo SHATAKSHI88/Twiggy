@@ -106,7 +106,10 @@ Per-failure detail: [eval/RESULTS.md](eval/RESULTS.md).
 | G1 streaming and tool trace | Done |
 | G2 preference memory | Done: "your usual" from past orders, filtered by the current diet and allergies |
 | G3 live tracking push | Done: status changes appear in the chat over SSE (`GET /api/orders/events`) |
-| Bonus | Not done |
+| Bonus: voice | Speak fills the message box (you press Send); Read aloud speaks replies. Needs a browser with the Web Speech API |
+| Bonus: Hinglish | Replies in Hinglish; yes-words, budget and allergy phrases are read in code |
+| Bonus: group orders | "Invite friends" in the cart gives a 1-hour link. Dishes must fit both friend and host; only the host can order |
+| Bonus: suggestions | Starter requests change with the time of day |
 
 See [ARCHITECTURE.md](ARCHITECTURE.md).
 

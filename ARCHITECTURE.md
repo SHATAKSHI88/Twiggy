@@ -75,5 +75,8 @@ It acts when the request names a dish, cuisine, taste, price, time or meal, and 
 | History held in the browser | No chat storage | Lost on reload; a client can edit its history, so gates don't read it |
 | One restaurant per cart, city-centre default address | Matches delivery apps and the data | ETAs are approximate |
 
+## Group orders
+A host creates a 1-hour link (only its hash is stored). Friends need no account; each dish must pass both their limits and the host's. A link can only add to the cart, never preview or place, and any addition voids an earlier confirmation.
+
 ## Not handled
 Allergens outside the fixed list, incomplete dataset tags, and ingredient-level Jain checks (the data has no ingredients).

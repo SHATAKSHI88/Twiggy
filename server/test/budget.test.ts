@@ -8,5 +8,6 @@ test('reads a spending limit typed in chat, not times or distances', () => {
   assert.equal(budgetMention('dinner for two, budget Rs 1,200'), 1200);
   assert.equal(budgetMention('500 se kam mein kuch'), 500);
   assert.equal(budgetMention('something within 30 minutes'), null);
+  assert.equal(budgetMention('250 tak kuch meetha'), 250);
   assert.equal(budgetMention('make it two'), null);
 });

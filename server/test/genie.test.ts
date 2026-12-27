@@ -138,10 +138,10 @@ describe('allergies mentioned in chat', () => {
 
 describe('parsers', () => {
   it('accepts only clear confirmations', () => {
-    for (const t of ['yes', 'Yes please!', 'yes, place the order', 'go ahead', 'haan kar do', 'confirm']) {
+    for (const t of ['yes', 'Yes please!', 'yes, place the order', 'go ahead', 'haan kar do', 'confirm', 'haan bhej do']) {
       assert.ok(isAffirmative(t), t);
     }
-    for (const t of ['no', 'ok thanks', 'yes?', 'do not place it', 'yes but add one', 'not sure', 'please', 'place']) {
+    for (const t of ['no', 'ok thanks', 'yes?', 'do not place it', 'yes but add one', 'not sure', 'please', 'place', 'nahi mat karo', 'bhej do']) {
       assert.ok(!isAffirmative(t), t);
     }
   });
@@ -153,6 +153,8 @@ describe('parsers', () => {
     assert.deepEqual(got('I have a nut allergy'), ['peanut', 'tree_nut']);
     assert.deepEqual(got('prawns give me an allergic reaction'), ['shellfish', 'fish']);
     assert.deepEqual(got('a coconut dessert with no onions'), []);
+    assert.deepEqual(got('moongphali nahi chahiye'), ['peanut']);
+    assert.deepEqual(got('bina doodh wala kuch'), ['dairy']);
     assert.ok(allergyMentions('I am allergic to mushrooms').unrecognised);
   });
   it('maps every word it matches', () => {

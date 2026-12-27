@@ -6,6 +6,16 @@ export function CartPanel({ version }: { version: number }) {
   const [cart, setCart] = useState<Cart>();
   const [order, setOrder] = useState<Order>();
   const [error, setError] = useState('');
+  const [link, setLink] = useState('');
+
+  async function invite() {
+    try {
+      const { code } = await api<{ code: string }>('/group', 'POST');
+      setLink(`${location.origin}/join/${code}`);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
 
   const load = useCallback(async () => {
     try {
@@ -41,6 +51,8 @@ export function CartPanel({ version }: { version: number }) {
       {!cart?.items.length ? <p>Your cart is empty. Ask Genie for something to eat.</p> : (
         <>
           <p>{cart.restaurantName}</p>
+          <button onClick={invite}>Invite friends</button>
+          {link && <input readOnly aria-label="Group order link" value={link} onFocus={(e) => e.target.select()} />}
           <ul>
             {cart.items.map((i) => (
               <li key={i.dishId}>

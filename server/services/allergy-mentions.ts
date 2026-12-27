@@ -14,6 +14,8 @@ const NEGATED = new RegExp(
   'gi',
 );
 const FREE = new RegExp(`\\b${WORD}[ -]free\\b`, 'gi');
+// Hinglish: "bina doodh", "moongphali nahi".
+const HINGLISH = new RegExp(`\\bbina\\s+${WORD}\\b|\\b${WORD}\\s+(?:nahi|nahin|nhi|mat)\\b`, 'gi');
 const ALLERGY = /allerg|intoleran|c[o]?eliac/i;
 
 const normalise = (w: string) => {
@@ -31,7 +33,7 @@ export function allergyMentions(message: string) {
       if (!words.length && !/\b(no|not|any) allerg/i.test(sentence)) unrecognised = true;
       found.push(...words);
     } else {
-      for (const hit of [...(sentence.match(NEGATED) ?? []), ...(sentence.match(FREE) ?? [])]) {
+      for (const hit of [...(sentence.match(NEGATED) ?? []), ...(sentence.match(FREE) ?? []), ...(sentence.match(HINGLISH) ?? [])]) {
         found.push(...(hit.match(ANY) ?? []));
       }
     }

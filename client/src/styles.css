@@ -47,7 +47,7 @@ fieldset { border: 1px solid var(--line); border-radius: 6px; display: flex; fle
 .ticket ul, aside ul { list-style: none; padding: 0; }
 .ticket li, .total { display: flex; justify-content: space-between; gap: 1rem; }
 .total { font-weight: 600; border-top: 1px dashed var(--line); padding-top: .4rem; }
-.composer { display: flex; gap: .5rem; padding: .7rem 1rem; border-top: 1px solid var(--line); }
+.composer { flex-wrap: wrap; display: flex; gap: .5rem; padding: .7rem 1rem; border-top: 1px solid var(--line); }
 .composer input { flex: 1; min-width: 0; }
 aside { border-left: 1px solid var(--line); background: var(--surface); padding: 0 1rem 1rem; overflow-y: auto; }
 aside li { margin-bottom: .6rem; display: grid; gap: .2rem; }

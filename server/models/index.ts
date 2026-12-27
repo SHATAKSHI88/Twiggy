@@ -7,3 +7,4 @@ export { Confirmation } from './confirmation.js';
 export { Order } from './order.js';
 export { Token } from './token.js';
 export { ChatState } from './chat-state.js';
+export { GroupLink } from './group-link.js';
